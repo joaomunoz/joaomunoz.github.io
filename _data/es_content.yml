@@ -17,6 +17,37 @@ Portafolio:
   class: portfolio
   icon: "/resources/svgs/solid/map.svg"
   contents:
+    - title: Licores aCuenta en Santiago
+      role: Proyecto personal
+      date: Nov. 2026
+      image: "/assets/img/licores-acuenta-santiago.webp"
+      image_width: 240
+      image_height: 240
+      image_alt: "Mapa de la Región Metropolitana con las 25 sucursales aCuenta marcadas como puntos sobre sus comunas"
+      image_link: "https://joaomunoz.github.io/mapa-aCuenta-licores-santiago/"
+      problem: "¿Dónde hay más variedad, más ofertas y mejor precio de licores entre las 25 sucursales aCuenta de la Región Metropolitana? Un mapa que se actualiza solo cada día con el catálogo online de cada sucursal. Demo independiente de análisis de retail, sin relación con la cadena."
+      approach: "Solo 19 de 296 productos cambian de precio entre sucursales y el índice de precio de cada una va de −0,83% a +0,35%, así que el mapa no pinta sucursales «más baratas»: sería exagerar diferencias menores a 1%. Lo que sí las distingue es la variedad y las ofertas."
+      metrics:
+        - value: "25"
+          label: sucursales comparadas cada día
+        - value: "296"
+          label: productos (cervezas, vinos, destilados y más)
+        - value: "26%"
+          label: de los precios en oferta (28 nov.)
+        - value: "600+"
+          label: pruebas automatizadas
+      stack: [Python, pandas, PostgreSQL, GeoPandas]
+      stack_extra: [JavaScript, SVG, GitHub Actions]
+      description:
+        - "**Hallazgo:** una «oferta» más cara que el precio normal. Tres vinos en caja de 2 L estaban en oferta a $4.390 en 21 sucursales, mientras otras 3 los vendían a $3.890 sin oferta."
+        - "**Calidad del dato:** el proceso corre solo cada día; si falta alguna de las 25 sucursales o el volumen cae de golpe frente al día anterior, no se publica y queda la foto anterior."
+      links:
+        - label: Ver proyecto en vivo
+          url: "https://joaomunoz.github.io/mapa-aCuenta-licores-santiago/"
+          primary: true
+        - label: Ver metodología
+          url: "https://github.com/joaomunoz/mapa-aCuenta-licores-santiago"
+
     - title: Radiografía de las carreras y sueldos en Chile
       role: Proyecto personal
       date: Nov. 2026
@@ -149,7 +180,7 @@ Experiencia:
       role: Analista de Datos y Desarrollador de Pipelines
       date: Ago. 2024 - Actualidad
       description:
-        - "Desarrollé dos proyectos end-to-end con datos públicos chilenos (Censo, INE, CASEN, Mineduc), desde la ingesta hasta la publicación web, con PostgreSQL, SQL y Python (pandas, GeoPandas)."
+        - "Desarrollé tres proyectos end-to-end con datos públicos chilenos (Censo, INE, CASEN, Mineduc y el catálogo online de una cadena de supermercados), desde la ingesta hasta la publicación web, con PostgreSQL, SQL y Python (pandas, GeoPandas)."
         - "Apliqué validación contra cifras oficiales y controles automáticos de calidad que detienen la generación si un dato deja de respaldar lo publicado (ver Portafolio)."
 
     - title: IBM

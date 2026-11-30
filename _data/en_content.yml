@@ -17,6 +17,37 @@ Portafolio:
   class: portfolio
   icon: "/resources/svgs/solid/map.svg"
   contents:
+    - title: aCuenta Liquor in Santiago
+      role: Personal project
+      date: Nov. 2026
+      image: "/assets/img/licores-acuenta-santiago.webp"
+      image_width: 240
+      image_height: 240
+      image_alt: "Map of the Santiago Metropolitan Region with the 25 aCuenta stores marked as dots over their communes"
+      image_link: "https://joaomunoz.github.io/mapa-aCuenta-licores-santiago/"
+      problem: "Which of the 25 aCuenta stores in the Santiago Metropolitan Region has the widest liquor range, the most deals and the best prices? A map that updates itself every day from each store's online catalog. An independent retail analytics demo, not affiliated with the chain."
+      approach: "Only 19 of 296 products change price across stores, and each store's price index ranges from −0.83% to +0.35%, so the map does not paint stores as \"cheaper\" or \"pricier\": that would overstate differences below 1%. What does set them apart is range and deals."
+      metrics:
+        - value: "25"
+          label: stores compared every day
+        - value: "296"
+          label: products (beer, wine, spirits and more)
+        - value: "26%"
+          label: of prices on sale (Nov. 28)
+        - value: "600+"
+          label: automated tests
+      stack: [Python, pandas, PostgreSQL, GeoPandas]
+      stack_extra: [JavaScript, SVG, GitHub Actions]
+      description:
+        - "**Finding:** a \"deal\" pricier than the regular price. Three 2 L boxed wines were on sale at CLP 4,390 in 21 stores, while 3 other stores sold them at CLP 3,890 with no deal."
+        - "**Data quality:** the pipeline runs on its own every day; if any of the 25 stores is missing or the volume drops sharply versus the previous day, nothing is published and the previous snapshot stays."
+      links:
+        - label: View live project (in Spanish)
+          url: "https://joaomunoz.github.io/mapa-aCuenta-licores-santiago/"
+          primary: true
+        - label: View methodology
+          url: "https://github.com/joaomunoz/mapa-aCuenta-licores-santiago"
+
     - title: Chile Degrees and Salaries Snapshot
       role: Personal project
       date: Nov. 2026
@@ -147,7 +178,7 @@ Experiencia:
       role: Data Analyst and Pipeline Developer
       date: Aug. 2024 - Present
       description:
-        - "Built two end-to-end projects with Chilean public data (Census, INE, CASEN, Ministry of Education), from ingestion to web publication, using PostgreSQL, SQL and Python (pandas, GeoPandas)."
+        - "Built three end-to-end projects with Chilean public data (Census, INE, CASEN, Ministry of Education and a supermarket chain's online catalog), from ingestion to web publication, using PostgreSQL, SQL and Python (pandas, GeoPandas)."
         - "Applied validation against official figures and automated quality checks that stop the build if any figure no longer supports what is published (see Portfolio)."
 
     - title: IBM
