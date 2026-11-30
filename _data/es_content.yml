@@ -26,7 +26,7 @@ Portafolio:
       image_alt: "Mapa de la Región Metropolitana con las 25 sucursales aCuenta marcadas como puntos sobre sus comunas"
       image_link: "https://joaomunoz.github.io/mapa-aCuenta-licores-santiago/"
       problem: "¿Dónde hay más variedad, más ofertas y mejor precio de licores entre las 25 sucursales aCuenta de la Región Metropolitana? Un mapa que se actualiza solo cada día con el catálogo online de cada sucursal. Demo independiente de análisis de retail, sin relación con la cadena."
-      approach: "Solo 19 de 296 productos cambian de precio entre sucursales y el índice de precio de cada una va de −0,83% a +0,35%, así que el mapa no pinta sucursales «más baratas»: sería exagerar diferencias menores a 1%. Lo que sí las distingue es la variedad y las ofertas."
+      approach: "Web scraping diario de la API GraphQL de aCuenta en las 25 sucursales, con reintentos y foto completa: si falta una sucursal, ese día no se publica. Normalicé marcas, medidas (mL y packs) y ofertas «N × $» a precio efectivo por unidad, y medí el stock referencial de cada sucursal. Controles de calidad y una guardia ante caídas de volumen revisan cada carga antes de pasar a PostgreSQL, y GitHub Actions publica el sitio cada día."
       metrics:
         - value: "25"
           label: sucursales comparadas cada día
@@ -40,7 +40,7 @@ Portafolio:
       stack_extra: [JavaScript, SVG, GitHub Actions]
       description:
         - "**Hallazgo:** una «oferta» más cara que el precio normal. Tres vinos en caja de 2 L estaban en oferta a $4.390 en 21 sucursales, mientras otras 3 los vendían a $3.890 sin oferta."
-        - "**Calidad del dato:** el proceso corre solo cada día; si falta alguna de las 25 sucursales o el volumen cae de golpe frente al día anterior, no se publica y queda la foto anterior."
+        - "**Hallazgo:** el precio de un mismo producto varía menos de 1% entre sucursales (índice de −0,83% a +0,35%), así que el mapa no pinta sucursales «más baratas»: lo que las distingue es la variedad y las ofertas."
       links:
         - label: Ver proyecto en vivo
           url: "https://joaomunoz.github.io/mapa-aCuenta-licores-santiago/"

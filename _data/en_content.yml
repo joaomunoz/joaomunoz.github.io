@@ -26,7 +26,7 @@ Portafolio:
       image_alt: "Map of the Santiago Metropolitan Region with the 25 aCuenta stores marked as dots over their communes"
       image_link: "https://joaomunoz.github.io/mapa-aCuenta-licores-santiago/"
       problem: "Which of the 25 aCuenta stores in the Santiago Metropolitan Region has the widest liquor range, the most deals and the best prices? A map that updates itself every day from each store's online catalog. An independent retail analytics demo, not affiliated with the chain."
-      approach: "Only 19 of 296 products change price across stores, and each store's price index ranges from −0.83% to +0.35%, so the map does not paint stores as \"cheaper\" or \"pricier\": that would overstate differences below 1%. What does set them apart is range and deals."
+      approach: "Daily web scraping of aCuenta's GraphQL API across the 25 stores, with retries and all-or-nothing snapshots: if a store is missing, nothing is published that day. I normalized brands, sizes (mL and packs) and \"N × $\" deals into an effective unit price, and measured each store's reference stock. Quality checks and a guard against volume drops review every load before it reaches PostgreSQL, and GitHub Actions publishes the site every day."
       metrics:
         - value: "25"
           label: stores compared every day
@@ -40,7 +40,7 @@ Portafolio:
       stack_extra: [JavaScript, SVG, GitHub Actions]
       description:
         - "**Finding:** a \"deal\" pricier than the regular price. Three 2 L boxed wines were on sale at CLP 4,390 in 21 stores, while 3 other stores sold them at CLP 3,890 with no deal."
-        - "**Data quality:** the pipeline runs on its own every day; if any of the 25 stores is missing or the volume drops sharply versus the previous day, nothing is published and the previous snapshot stays."
+        - "**Finding:** the price of the same product varies less than 1% across stores (index from −0.83% to +0.35%), so the map does not paint stores as \"cheaper\": what sets them apart is range and deals."
       links:
         - label: View live project (in Spanish)
           url: "https://joaomunoz.github.io/mapa-aCuenta-licores-santiago/"
