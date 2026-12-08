@@ -9,5 +9,7 @@ email: joao.munoz.c@gmail.com
 blog_url: https://joaomunoz.github.io/
 github_url: https://github.com/joaomunoz
 github_label: github.com/joaomunoz
+linkedin_url: https://www.linkedin.com/in/joaomunozc
+linkedin_label: linkedin.com/in/joaomunozc
 # false oculta el teléfono de la barra de contacto (deja solo correo, GitHub y ubicación).
 show_phone: false
